@@ -2,6 +2,9 @@ import { auth } from './src/auth/server';
 import { NextRequest, NextResponse } from 'next/server';
 import type { NextApiRequest, NextApiResponse } from 'next';
 import {
+  isPathProtected,
+  isPathTag,
+  isPathTagPhoto,
   PATH_ADMIN,
   PATH_ADMIN_PHOTOS,
   PATH_OG,
@@ -17,6 +20,13 @@ export function proxy(req: NextRequest, res:NextResponse) {
     return NextResponse.redirect(new URL(PATH_OG_SAMPLE, req.url));
   }
 
+  // Keep Auth.js cookies off public tag responses. Private tags and
+  // aliases still go through the existing authorization callback.
+  if ((isPathTag(pathname) || isPathTagPhoto(pathname)) &&
+    !isPathProtected(pathname) && !pathname.includes('%')) {
+    return NextResponse.next();
+  }
+
   // Also rewrites path aliases, e.g., /t/* to /tag/*, once authorized
   return auth(
     req as unknown as NextApiRequest,
@@ -30,6 +40,8 @@ export const config = {
   // - /_next/static*
   // - /_next/image*
   // - /favicon.ico + /favicons/*
+  // - /robots.txt + /sitemap.xml
+  // - public /p/*, /shot-on/* and /focal/*
   // - /grid
   // - /full
   // - /library
@@ -39,5 +51,5 @@ export const config = {
   // - /template-image-tight
   // - /template-url
   // eslint-disable-next-line @stylistic/max-len
-  matcher: ['/((?!api$|api/auth|_next/static|_next/image|favicon.ico$|favicons/|grid$|full$|library$|home-image$|template-image$|template-image-tight$|template-url$|$).*)'],
+  matcher: ['/((?!api$|api/auth|_next/static|_next/image|favicon.ico$|favicons/|robots\\.txt$|sitemap\\.xml$|p/|shot-on/|focal/|grid$|full$|library$|home-image$|template-image$|template-image-tight$|template-url$|$).*)'],
 };

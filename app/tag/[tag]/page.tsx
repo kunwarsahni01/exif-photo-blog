@@ -18,7 +18,9 @@ export const generateStaticParams = staticallyGenerateCategoryIfConfigured(
   'page',
   getUniqueTags,
   tags => tags.map(({ tag }) => ({ tag })),
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 interface TagProps {
   params: Promise<{ tag: string }>

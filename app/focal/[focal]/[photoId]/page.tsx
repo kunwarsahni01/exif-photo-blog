@@ -15,6 +15,10 @@ import { getPhotosNearIdCached, getPhotosMetaCached } from '@/photo/cache';
 import { cache } from 'react';
 import { getFocalLengthFromString } from '@/focal';
 
+// Render each public photo in this collection on its first visit.
+export const generateStaticParams = () => [];
+export const revalidate = 86400;
+
 const getPhotosNearIdCachedCached = cache((photoId: string, focal: number) =>
   getPhotosNearIdCached(
     photoId,

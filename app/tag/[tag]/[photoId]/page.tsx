@@ -14,6 +14,10 @@ import PhotoDetailPage from '@/photo/PhotoDetailPage';
 import { getPhotosMetaCached, getPhotosNearIdCached } from '@/photo/cache';
 import { cache } from 'react';
 
+// Render each public photo in this collection on its first visit.
+export const generateStaticParams = () => [];
+export const revalidate = 86400;
+
 const getPhotosNearIdCachedCached = cache((photoId: string, tag: string) =>
   getPhotosNearIdCached(
     photoId,

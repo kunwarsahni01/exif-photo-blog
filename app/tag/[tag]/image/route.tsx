@@ -15,7 +15,9 @@ export const generateStaticParams = staticallyGenerateCategoryIfConfigured(
   'image',
   getUniqueTags,
   tags => tags.map(({ tag }) => ({ tag })),
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 export async function GET(
   _: Request,

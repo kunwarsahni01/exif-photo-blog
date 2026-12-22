@@ -16,7 +16,9 @@ export const generateStaticParams = staticallyGenerateCategoryIfConfigured(
   'image',
   getUniqueCameras,
   cameras => cameras.map(({ camera }) => formatCameraParams(camera)),
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 export async function GET(
   _: Request,

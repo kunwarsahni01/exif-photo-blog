@@ -17,7 +17,9 @@ export const generateStaticParams = staticallyGenerateCategoryIfConfigured(
   getUniqueFocalLengths,
   focalLengths => focalLengths
     .map(({ focal }) => ({ focal: formatFocalLength(focal) })),
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 export async function GET(
   _: Request,

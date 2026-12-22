@@ -8,7 +8,9 @@ import { ImageResponse } from 'next/og';
 
 export const generateStaticParams = staticallyGeneratePhotosIfConfigured(
   'image',
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 export async function GET(
   _: Request,

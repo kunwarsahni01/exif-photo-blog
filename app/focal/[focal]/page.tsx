@@ -22,7 +22,9 @@ export const generateStaticParams = staticallyGenerateCategoryIfConfigured(
   getUniqueFocalLengths,
   focalLengths => focalLengths
     .map(({ focal }) => ({ focal: focal.toString() })),
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 interface FocalLengthProps {
   params: Promise<{ focal: string }>

@@ -37,7 +37,9 @@ const getPhotosNearIdCachedCached = cache(async (photoId: string) => {
 
 export const generateStaticParams = staticallyGeneratePhotosIfConfigured(
   'page',
-);
+) ?? (() => []);
+
+export const revalidate = 86400;
 
 interface PhotoProps {
   params: Promise<{ photoId: string }>
