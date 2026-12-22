@@ -1,13 +1,13 @@
 /** @jest-environment node */
-import { unstable_doesProxyMatch } from 'next/experimental/testing/server';
+import { unstable_doesMiddlewareMatch } from 'next/experimental/testing/server';
 import { NextRequest, NextResponse } from 'next/server';
 import { config, proxy } from '../proxy';
-import { auth } from '@/auth/server';
+import { auth } from '../src/auth/server';
 import robots from '../app/robots';
 
-jest.mock('@/auth/server', () => ({ auth: jest.fn() }));
+jest.mock('../src/auth/server', () => ({ auth: jest.fn() }));
 
-const matches = (url: string) => unstable_doesProxyMatch({ config, url });
+const matches = (url: string) => unstable_doesMiddlewareMatch({ config, url });
 
 it.each([
   '/robots.txt', '/sitemap.xml', '/p/example', '/p/example/image',
